@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro Ciber-Ciudadanos</title>
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <main class="card">
+      <h1>Registro de Ciber-Ciudadanos</h1>
+
+      <form @submit.prevent="onSubmit" novalidate ref="formRef">
+        <!-- Username: único, min 8 caracteres -->
+        <div class="field">
+          <label for="username">Usuario</label>
+          <input
+            id="username"
+            v-model.trim="form.username"
+            type="text"
+            name="username"
+            required
+            minlength="8"
+            autocomplete="username"
+            :aria-invalid="errors.username ? 'true' : 'false'"
+            @blur="validateField('username')"
+          >
+          <span v-if="errors.username" class="error" role="alert">{{ errors.username }}</span>
+        </div>
+
+        <!-- Email válido -->
+        <div class="field">
+          <label for="email">Email</label>
+          <input
+            id="email"
+            v-model.trim="form.email"
+            type="email"
+            name="email"
+            required
+            autocomplete="email"
+            :aria-invalid="errors.email ? 'true' : 'false'"
+            @blur="validateField('email')"
+          >
+          <span v-if="errors.email" class="error" role="alert">{{ errors.email }}</span>
+        </div>
+
+        <!-- Contraseña: regex mayúscula + número, min 8 -->
+        <div class="field">
+          <label for="password">Contraseña</label>
+          <input
+            id="password"
+            v-model="form.password"
+            type="password"
+            name="password"
+            required
+            minlength="8"
+            autocomplete="new-password"
+            :aria-invalid="errors.password ? 'true' : 'false'"
+            @blur="validateField('password')"
+          >
+          <span v-if="errors.password" class="error" role="alert">{{ errors.password }}</span>
+          <small class="hint">Mínimo 8 caracteres, al menos una mayúscula y un número.</small>
+        </div>
+
+        <!-- Confirmación de contraseña -->
+        <div class="field">
+          <label for="passwordConfirm">Confirmar contraseña</label>
+          <input
+            id="passwordConfirm"
+            v-model="form.passwordConfirm"
+            type="password"
+            name="passwordConfirm"
+            required
+            minlength="8"
+            autocomplete="new-password"
+            :aria-invalid="errors.passwordConfirm ? 'true' : 'false'"
+            @blur="validateField('passwordConfirm')"
+          >
+          <span v-if="errors.passwordConfirm" class="error" role="alert">{{ errors.passwordConfirm }}</span>
+        </div>
+
+        <!-- Captcha simple: desafío-respuesta -->
+        <div class="field captcha">
+          <label>{{ captchaQuestion }}</label>
+          <input
+            v-model.number="form.captchaAnswer"
+            type="number"
+            name="captchaAnswer"
+            required
+            placeholder="Respuesta"
+            :aria-invalid="errors.captcha ? 'true' : 'false'"
+            @blur="validateField('captcha')"
+          >
+          <span v-if="errors.captcha" class="error" role="alert">{{ errors.captcha }}</span>
+        </div>
+
+        <button type="submit" :disabled="!formValid" class="btn">Registrarme</button>
+      </form>
+
+      <p v-if="message" :class="messageType">{{ message }}</p>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
